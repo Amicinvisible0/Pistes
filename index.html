@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="ca"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Teu Amic Invisible</title>
+<style>
+  body { margin:0; padding:24px; background:#102A43; color:#FFFFFF;
+         font-family:Courier New; bold; text-align:center; }
+  button { font:inherit; font-size:1.3rem; margin:10px; padding:14px 28px;
+           border:2px solid #FFFFFF; border-radius:12px;
+           background:#102A43; color:#FFFFFF; cursor:pointer; }
+  .pista { display:none; max-width:500px; margin:24px auto; }
+  img { width:100%; border-radius:12px; }
+  iframe { border:0; border-radius:12px; }
+  small a { color:#FFFFFF; }
+</style>
+</head>
+<body>
+  <h1>✨ El Teu Amic Invisible ✨</h1>
+  <button onclick="mostra(1)">Pista 1</button>
+  <button onclick="mostra(2)">Pista 2</button>
+
+  <div class="pista" id="p1">
+
+<title>Pista 1</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Courier New;
+  background: #102A43;
+  color: #ffffff;
+  text-align: center;
+}
+
+header {
+  padding: 28px 12px 12px;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 30px;
+  margin: 8px;
+  text-shadow: none;
+}
+
+.subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ffffff;
+  max-width: 420px;
+  margin: auto;
+  padding: 5px 15px;
+}
+
+.decoration {
+  font-size: 25px;
+  color: #d6ad59;
+}
+
+#message {
+  min-height: 45px;
+  padding: 12px 10px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+#board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 7px;
+  width: min(94vw, 410px);
+  margin: 10px auto 22px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: 2px solid #081B36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(17px, 5vw, 25px);
+  font-weight: bold;
+  border-radius: 5px;
+  color: #ffffff;
+  background: rgba(255,255,255,.025);
+  text-transform: uppercase;
+}
+
+.tile.correct {
+  background: #b18b37;
+  border-color: #ffffff;
+  color: white;
+}
+
+.tile.present {
+  background: #76639b;
+  border-color: #76639b;
+  color: white;
+}
+
+.tile.absent {
+  background: #373442;
+  border-color: #373442;
+  color: #aaa;
+}
+
+#keyboard {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 5px;
+}
+
+.keyrow {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.key {
+  height: 40px;
+  min-width: 8%;
+  flex: 1;
+  border: 0;
+  border-radius: 4px;
+  background: #081B36;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.key.wide {
+  flex: 1.6;
+  font-size: 11px;
+}
+
+.key.correct {
+  background: #b18b37 !important;
+}
+
+.key.present {
+  background: #76639b !important;
+}
+
+.key.absent {
+  background: #373442 !important;
+  color: #aaa;
+}
+
+.instructions {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d5c7ac;
+  margin: 24px 10px;
+}
+
+#success {
+  display: none;
+  text-align: center;
+  margin: 25px auto;
+  width: min(90%, 420px);
+  padding: 25px 18px;
+  border-radius: 15px;
+  background: rgba(190, 151, 68, .15);
+  border: 1px solid #c69b42;
+  color: #f5dfae;
+  line-height: 1.6;
+}
+
+#success h2 {
+  color: #e6c477;
+  font-size: 25px;
+}
+
+#success button, #restart {
+  padding: 13px 22px;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  background: #081b36;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+#success button:hover {
+  background: #081b36;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ 
+  <h1>Pista 1</h1>
+
+  <div class="subtitle">
+    Per aconseguir la primera pista hauràs
+    de descobrir la paraula secreta.
+  </div>
+</header>
+
+<div id="message">
+  Tens 6 intents per descobrir una paraula de 8 lletres.
+</div>
+
+<div id="board"></div>
+
+<div id="keyboard">
+  <div class="keyrow" id="keyrow1"></div>
+  <div class="keyrow" id="keyrow2"></div>
+  <div class="keyrow" id="keyrow3"></div>
+</div>
+
+<div class="instructions" id="instructions">
+  🟨 La lletra hi és, però està en una altra posició.<br>
+  🟪 La lletra és correcta i està en una altra posició.<br>
+  🟩 La lletra és correcta i està al lloc correcte.
+</div>
+
+<div id="success">
+  <h2>✨ ENHORABONA! ✨</h2>
+
+  <p>Has descobert la paraula secreta:</p>
+
+  <h1>H O G W A R T S</h1>
+
+  <hr>
+
+  <h3>🔐 PISTA 1 DESBLOQUEJADA</h3>
+
+  <p>
+    La màgia t'ha conduït fins aquí...
+    Prepara't per a la següent pista!</strong>
+  </p>
+</div>
+
+<script>
+const ANSWER = "HOGWARTS";
+const MAX = 6;
+const SIZE = 8;
+
+let guesses = [];
+let current = "";
+let finished = false;
+let keyboardColors = {};
+
+const board = document.getElementById("board");
+
+function renderBoard() {
+  board.innerHTML = "";
+
+  for (let r = 0; r < MAX; r++) {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    for (let c = 0; c < SIZE; c++) {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+
+      if (guesses[r]) {
+        tile.textContent = guesses[r].word[c];
+        tile.classList.add(guesses[r].colors[c]);
+      } else if (r === guesses.length) {
+        tile.textContent = current[c] || "";
+      }
+
+      row.appendChild(tile);
+    }
+
+    board.appendChild(row);
+  }
+}
+
+const rows = [
+  "QWERTYUIOP",
+  "ASDFGHJKL",
+  "ZXCVBNM"
+];
+
+function renderKeyboard() {
+  rows.forEach((letters, i) => {
+    const row = document.getElementById("keyrow" + (i + 1));
+    row.innerHTML = "";
+
+    if (i === 2) {
+      row.appendChild(makeKey("ENTRA", "wide", submitGuess));
+    }
+
+    for (const letter of letters) {
+      const key = makeKey(letter, "", () => addLetter(letter));
+
+      if (keyboardColors[letter]) {
+        key.classList.add(keyboardColors[letter]);
+      }
+
+      row.appendChild(key);
+    }
+
+    if (i === 2) {
+      row.appendChild(makeKey("⌫", "wide", deleteLetter));
+    }
+  });
+}
+
+function makeKey(label, extra, action) {
+  const button = document.createElement("button");
+  button.className = "key " + extra;
+  button.textContent = label;
+  button.onclick = action;
+  return button;
+}
+
+function addLetter(letter) {
+  if (finished || current.length >= SIZE) return;
+
+  current += letter;
+  renderBoard();
+}
+
+function deleteLetter() {
+  if (finished) return;
+
+  current = current.slice(0, -1);
+  renderBoard();
+}
+
+function evaluate(guess) {
+  const result = Array(SIZE).fill("absent");
+  const remaining = ANSWER.split("");
+
+  // Primer pas: lletres correctes.
+  for (let i = 0; i < SIZE; i++) {
+    if (guess[i] === ANSWER[i]) {
+      result[i] = "correct";
+      remaining[i] = null;
+    }
+  }
+
+  // Segon pas: lletres en una altra posició.
+  for (let i = 0; i < SIZE; i++) {
+    if (result[i] === "correct") continue;
+
+    const index = remaining.indexOf(guess[i]);
+
+    if (index !== -1) {
+      result[i] = "present";
+      remaining[index] = null;
+    }
+  }
+
+  return result;
+}
+
+function submitGuess() {
+  if (finished) return;
+
+  if (current.length !== SIZE) {
+    document.getElementById("message").textContent =
+      "Necessites escriure una paraula de 8 lletres!";
+    return;
+  }
+
+  const colors = evaluate(current);
+
+  guesses.push({
+    word: current,
+    colors: colors
+  });
+
+  const priority = {
+    absent: 0,
+    present: 1,
+    correct: 2
+  };
+
+  for (let i = 0; i < SIZE; i++) {
+    const letter = current[i];
+
+    if (
+      !keyboardColors[letter] ||
+      priority[colors[i]] > priority[keyboardColors[letter]]
+    ) {
+      keyboardColors[letter] = colors[i];
+    }
+  }
+
+  const won = current === ANSWER;
+  current = "";
+
+  renderBoard();
+  renderKeyboard();
+
+  if (won) {
+    finished = true;
+
+    document.getElementById("message").textContent =
+      "Has resolt el misteri!";
+
+    document.getElementById("success").style.display = "block";
+    document.getElementById("instructions").classList.add("hidden");
+
+  } else if (guesses.length === MAX) {
+    finished = true;
+
+    document.getElementById("message").textContent =
+      "S'han acabat els intents. La paraula era HOGWARTS.";
+
+    document.getElementById("success").innerHTML =
+      "<h2>✨ FI DEL REPTE ✨</h2>" +
+      "<p>La paraula secreta era <strong>HOGWARTS</strong>.</p>" +
+      "<p>La màgia t'espera en una altra ocasió!</p>";
+
+    document.getElementById("success").style.display = "block";
+    document.getElementById("instructions").classList.add("hidden");
+
+  } else {
+    document.getElementById("message").textContent =
+      `Intents restants: ${MAX - guesses.length}`;
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    submitGuess();
+  } else if (event.key === "Backspace") {
+    deleteLetter();
+  } else if (/^[a-zA-Z]$/.test(event.key)) {
+    addLetter(event.key.toUpperCase());
+  }
+});
+
+renderBoard();
+renderKeyboard();
+</script>
+
+</body>
+  </div>
+
+  <div class="pista" id="p2">
+    <p>Prem ▶ per escoltar la cançó</p>
+    <div id="canco"></div>
+  </div>
+
+<script>
+function mostra(n) {
+  document.getElementById('p1').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('p2').style.display = n === 2 ? 'block' : 'none';
+  // El reproductor es carrega a la pista 2 i s'atura en sortir-ne
+  document.getElementById('canco').innerHTML = n === 2
+    ? '<iframe src="https://open.spotify.com/embed/track/37RL76RihE21NoqSBHyzRU" width="100%" height="352" allow="autoplay; encrypted-media"></iframe>'
+    : '';
+}
+</script>
+
+
+</body></html>
